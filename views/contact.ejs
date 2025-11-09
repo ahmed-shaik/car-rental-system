@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us - DriveEasy</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="/css/style.css" rel="stylesheet" />
+    <style>
+      :root {
+        --primary: #dc2626;
+        --primary-dark: #b91c1c;
+        --primary-light: #f87171;
+        --dark: #0f0f0f;
+        --darker: #050505;
+        --light: #f8fafc;
+        --glass: rgba(255, 255, 255, 0.08);
+        --glass-border: rgba(255, 255, 255, 0.12);
+        --text-primary: #ffffff;
+        --text-secondary: #e5e5e5;
+        --text-muted: #a3a3a3;
+      }
+
+      body {
+        background: linear-gradient(
+          135deg,
+          var(--darker) 0%,
+          var(--dark) 50%,
+          #1a0000 100%
+        );
+        min-height: 100vh;
+        color: var(--text-primary);
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Enhanced Glassmorphism */
+      .glass {
+        background: var(--glass);
+        backdrop-filter: blur(20px) saturate(180%);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      }
+
+      .glass-card {
+        background: var(--glass);
+        backdrop-filter: blur(20px) saturate(180%);
+        border: 1px solid var(--glass-border);
+        border-radius: 16px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      /* Navigation */
+      .navbar {
+        background: rgba(15, 15, 15, 0.9) !important;
+        backdrop-filter: blur(20px);
+        border-bottom: 2px solid var(--primary);
+        box-shadow: 0 4px 20px rgba(220, 38, 38, 0.2);
+      }
+
+      .nav-brand {
+        font-size: 1.8rem;
+        font-weight: 800;
+        background: linear-gradient(45deg, var(--primary), #ff4444);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 0 30px rgba(220, 38, 38, 0.3);
+      }
+
+      .nav-link {
+        color: var(--text-secondary) !important;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        position: relative;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+      }
+
+      .nav-link:hover {
+        color: var(--primary-light) !important;
+        background: rgba(220, 38, 38, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .nav-link.active {
+        color: var(--primary) !important;
+        background: rgba(220, 38, 38, 0.2);
+      }
+
+      .nav-link.active::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 15%;
+        width: 70%;
+        height: 3px;
+        background: var(--primary);
+        box-shadow: 0 0 15px var(--primary);
+        border-radius: 3px;
+      }
+
+      /* Parallax Page Header */
+      .page-header {
+        background: linear-gradient(
+          135deg,
+          rgba(5, 5, 5, 0.9) 0%,
+          rgba(26, 0, 0, 0.8) 100%
+        );
+        position: relative;
+        overflow: hidden;
+        border-bottom: 3px solid var(--primary);
+        background-attachment: fixed;
+      }
+
+      .page-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(
+            circle at 30% 70%,
+            rgba(220, 38, 38, 0.3) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 70% 30%,
+            rgba(220, 38, 38, 0.2) 0%,
+            transparent 50%
+          ),
+          linear-gradient(45deg, transparent 30%, rgba(220, 38, 38, 0.1) 100%);
+        z-index: -1;
+      }
+
+      /* Parallax Background for Sections */
+      .parallax-section {
+        position: relative;
+        background-attachment: fixed;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        overflow: hidden;
+      }
+
+      .parallax-contact {
+        background-image: url("https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1920");
+        min-height: 400px;
+      }
+
+      .parallax-faq {
+        background-image: url("https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1920");
+        min-height: 400px;
+      }
+
+      .parallax-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(5, 5, 5, 0.95) 0%,
+          rgba(26, 0, 0, 0.9) 100%
+        );
+        z-index: 1;
+      }
+
+      .parallax-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Text Glow Effects */
+      .text-glow {
+        text-shadow: 0 0 15px rgba(220, 38, 38, 0.5);
+      }
+
+      .text-glow-intense {
+        text-shadow: 0 0 20px var(--primary), 0 0 30px rgba(220, 38, 38, 0.7);
+      }
+
+      /* Glow on Hover */
+      .glow-on-hover {
+        transition: all 0.3s ease;
+      }
+
+      .glow-on-hover:hover {
+        box-shadow: 0 0 20px rgba(220, 38, 38, 0.4);
+        transform: translateY(-3px);
+      }
+
+      /* Form Controls */
+      .form-control {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: var(--text-primary);
+        border-radius: 10px;
+        transition: all 0.3s ease;
+      }
+
+      .form-control:focus {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: var(--primary);
+        color: var(--text-primary);
+        box-shadow: 0 0 0 0.3rem rgba(220, 38, 38, 0.25);
+      }
+
+      .form-control::placeholder {
+        color: var(--text-muted);
+      }
+
+      /* Buttons */
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        border: none;
+        border-radius: 12px;
+        padding: 12px 30px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-primary::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .btn-primary:hover::before {
+        left: 100%;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(220, 38, 38, 0.4);
+      }
+
+      .btn-outline-light {
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        padding: 8px 20px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .btn-outline-light:hover {
+        border-color: var(--primary);
+        background: rgba(220, 38, 38, 0.1);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(220, 38, 38, 0.2);
+        color: white;
+      }
+
+      /* Accordion Styles */
+      .accordion-item {
+        background: var(--glass);
+        backdrop-filter: blur(20px) saturate(180%);
+        border: 1px solid var(--glass-border);
+        border-radius: 10px;
+        margin-bottom: 1rem;
+      }
+
+      .accordion-button {
+        background: transparent;
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+
+      .accordion-button:not(.collapsed) {
+        background: rgba(220, 38, 38, 0.1);
+        color: var(--primary-light);
+      }
+
+      .accordion-button:focus {
+        box-shadow: 0 0 0 0.3rem rgba(220, 38, 38, 0.25);
+      }
+
+      .accordion-body {
+        color: var(--text-secondary);
+      }
+
+      /* Footer */
+      footer {
+        background: linear-gradient(135deg, var(--darker) 0%, #1a0000 100%);
+        border-top: 2px solid var(--primary);
+      }
+
+      footer h5,
+      footer h6 {
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+
+      footer a {
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      footer a:hover {
+        color: var(--primary-light);
+        transform: translateX(5px);
+        text-shadow: 0 0 10px var(--primary);
+      }
+
+      /* Text Colors */
+      .text-white {
+        color: var(--text-primary) !important;
+      }
+
+      .text-light {
+        color: var(--text-secondary) !important;
+      }
+
+      .text-muted {
+        color: var(--text-muted) !important;
+      }
+
+      /* Particle Effect Background */
+      .particles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+      }
+
+      .particle {
+        position: absolute;
+        background: var(--primary);
+        border-radius: 50%;
+        opacity: 0.1;
+        animation: float-particle 20s infinite linear;
+      }
+
+      @keyframes float-particle {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+        }
+        100% {
+          transform: translateY(-100px) rotate(360deg);
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .parallax-section {
+          background-attachment: scroll;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Particles Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand nav-brand" href="/">DriveEasy</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <div class="navbar-nav me-auto">
+            <a class="nav-link" href="/">Home</a>
+            <a class="nav-link" href="/cars">Cars</a>
+            <a class="nav-link" href="/about">About Us</a>
+            <a class="nav-link active" href="/contact">Contact</a>
+            <a class="nav-link" href="/services">Services</a>
+          </div>
+          <div class="navbar-nav ms-auto">
+            <% if (user) { %>
+            <a class="nav-link" href="/profile">Profile</a>
+            <a class="nav-link" href="/bookings">My Bookings</a>
+            <% if (user.role === 'admin') { %>
+            <a class="nav-link" href="/admin">Admin</a>
+            <% } %>
+            <a class="nav-link" href="/auth/logout">Logout</a>
+            <% } else { %>
+            <a class="nav-link" href="/login">Login</a>
+            <a class="nav-link" href="/register">Register</a>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header py-5 mt-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 text-center">
+            <h1 class="text-white mb-3 text-glow-intense">Contact Us</h1>
+            <p class="text-light lead">
+              We're here to help. Get in touch with us!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section with Parallax -->
+    <section class="parallax-section parallax-contact py-5">
+      <div class="parallax-overlay"></div>
+      <div class="parallax-content">
+        <div class="container">
+          <div class="row g-5">
+            <div class="col-lg-8">
+              <div class="glass-card p-4 glow-on-hover">
+                <h3 class="text-white mb-4 text-glow">Send us a Message</h3>
+                <form id="contactForm">
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label class="form-label text-light">First Name</label>
+                      <input type="text" class="form-control" required />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label class="form-label text-light">Last Name</label>
+                      <input type="text" class="form-control" required />
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-6 mb-3">
+                      <label class="form-label text-light">Email</label>
+                      <input type="email" class="form-control" required />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                      <label class="form-label text-light">Phone</label>
+                      <input type="tel" class="form-control" required />
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label text-light">Subject</label>
+                    <input type="text" class="form-control" required />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label text-light">Message</label>
+                    <textarea class="form-control" rows="5" required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-paper-plane me-2"></i>Send Message
+                  </button>
+                </form>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="glass-card p-4 mb-4 glow-on-hover">
+                <h4 class="text-white mb-4">Get in Touch</h4>
+                <div class="d-flex align-items-start mb-4">
+                  <i
+                    class="fas fa-map-marker-alt text-primary me-3 mt-1 text-glow"
+                  ></i>
+                  <div>
+                    <h6 class="text-white mb-1">Address</h6>
+                    <p class="text-light mb-0">
+                      123 Drive Street<br />City, State 12345
+                    </p>
+                  </div>
+                </div>
+                <div class="d-flex align-items-start mb-4">
+                  <i class="fas fa-phone text-primary me-3 mt-1 text-glow"></i>
+                  <div>
+                    <h6 class="text-white mb-1">Phone</h6>
+                    <p class="text-light mb-0">
+                      +1 (555) 123-4567<br />+1 (555) 987-6543
+                    </p>
+                  </div>
+                </div>
+                <div class="d-flex align-items-start mb-4">
+                  <i
+                    class="fas fa-envelope text-primary me-3 mt-1 text-glow"
+                  ></i>
+                  <div>
+                    <h6 class="text-white mb-1">Email</h6>
+                    <p class="text-light mb-0">
+                      info@driveeasy.com<br />support@driveeasy.com
+                    </p>
+                  </div>
+                </div>
+                <div class="d-flex align-items-start">
+                  <i class="fas fa-clock text-primary me-3 mt-1 text-glow"></i>
+                  <div>
+                    <h6 class="text-white mb-1">Business Hours</h6>
+                    <p class="text-light mb-0">
+                      24/7 Customer Support<br />Office: Mon-Fri 9AM-6PM
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="glass-card p-4 glow-on-hover">
+                <h5 class="text-white mb-3">Follow Us</h5>
+                <div class="d-flex gap-3">
+                  <a href="#" class="btn btn-outline-light btn-sm">
+                    <i class="fab fa-facebook-f"></i>
+                  </a>
+                  <a href="#" class="btn btn-outline-light btn-sm">
+                    <i class="fab fa-twitter"></i>
+                  </a>
+                  <a href="#" class="btn btn-outline-light btn-sm">
+                    <i class="fab fa-instagram"></i>
+                  </a>
+                  <a href="#" class="btn btn-outline-light btn-sm">
+                    <i class="fab fa-linkedin-in"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section with Parallax -->
+    <section class="parallax-section parallax-faq py-5">
+      <div class="parallax-overlay"></div>
+      <div class="parallax-content">
+        <div class="container">
+          <div class="row mb-5">
+            <div class="col-12 text-center">
+              <h2 class="text-white mb-3 text-glow-intense">
+                Frequently Asked Questions
+              </h2>
+              <p class="text-muted">Quick answers to common questions</p>
+            </div>
+          </div>
+          <div class="row justify-content-center">
+            <div class="col-lg-8">
+              <div class="accordion" id="faqAccordion">
+                <div class="accordion-item glass-card mb-3 glow-on-hover">
+                  <h2 class="accordion-header">
+                    <button
+                      class="accordion-button"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#faq1"
+                    >
+                      What documents do I need to rent a car?
+                    </button>
+                  </h2>
+                  <div
+                    id="faq1"
+                    class="accordion-collapse collapse show"
+                    data-bs-parent="#faqAccordion"
+                  >
+                    <div class="accordion-body text-light">
+                      You'll need a valid driver's license, proof of insurance,
+                      and a major credit card. International renters may need
+                      additional documentation.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item glass-card mb-3 glow-on-hover">
+                  <h2 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#faq2"
+                    >
+                      What is your cancellation policy?
+                    </button>
+                  </h2>
+                  <div
+                    id="faq2"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion"
+                  >
+                    <div class="accordion-body text-light">
+                      You can cancel your reservation up to 24 hours before
+                      pickup for a full refund. Cancellations within 24 hours
+                      may incur a small fee.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item glass-card mb-3 glow-on-hover">
+                  <h2 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#faq3"
+                    >
+                      Do you offer long-term rentals?
+                    </button>
+                  </h2>
+                  <div
+                    id="faq3"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion"
+                  >
+                    <div class="accordion-body text-light">
+                      Yes! We offer special rates for monthly rentals. Contact
+                      us for custom long-term rental packages.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item glass-card glow-on-hover">
+                  <h2 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#faq4"
+                    >
+                      Is there a mileage limit?
+                    </button>
+                  </h2>
+                  <div
+                    id="faq4"
+                    class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion"
+                  >
+                    <div class="accordion-body text-light">
+                      Most rentals include unlimited mileage. Some specialty
+                      vehicles may have daily mileage limits, which will be
+                      clearly stated during booking.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <h5 class="mb-3">DriveEasy</h5>
+            <p class="text-muted">
+              Your trusted partner for premium car rental services. Experience
+              the journey with comfort and style.
+            </p>
+            <div class="d-flex gap-3">
+              <a href="#" class="text-muted"
+                ><i class="fab fa-facebook fa-lg"></i
+              ></a>
+              <a href="#" class="text-muted"
+                ><i class="fab fa-twitter fa-lg"></i
+              ></a>
+              <a href="#" class="text-muted"
+                ><i class="fab fa-instagram fa-lg"></i
+              ></a>
+              <a href="#" class="text-muted"
+                ><i class="fab fa-linkedin fa-lg"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-lg-2">
+            <h6 class="mb-3">Quick Links</h6>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a href="/" class="text-muted text-decoration-none">Home</a>
+              </li>
+              <li class="mb-2">
+                <a href="/cars" class="text-muted text-decoration-none">Cars</a>
+              </li>
+              <li class="mb-2">
+                <a href="/about" class="text-muted text-decoration-none"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a href="/contact" class="text-muted text-decoration-none"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-3">
+            <h6 class="mb-3">Services</h6>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a href="/services" class="text-muted text-decoration-none"
+                  >Car Rental</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="/services" class="text-muted text-decoration-none"
+                  >Airport Transfer</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="/services" class="text-muted text-decoration-none"
+                  >Corporate Rental</a
+                >
+              </li>
+              <li>
+                <a href="/services" class="text-muted text-decoration-none"
+                  >Long Term Rental</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-3">
+            <h6 class="mb-3">Contact Info</h6>
+            <ul class="list-unstyled text-muted">
+              <li class="mb-2">
+                <i class="fas fa-map-marker-alt me-2"></i>123 Drive Street, City
+              </li>
+              <li class="mb-2">
+                <i class="fas fa-phone me-2"></i>+1 (555) 123-4567
+              </li>
+              <li class="mb-2">
+                <i class="fas fa-envelope me-2"></i>info@driveeasy.com
+              </li>
+              <li><i class="fas fa-clock me-2"></i>24/7 Available</li>
+            </ul>
+          </div>
+        </div>
+        <hr class="my-4" style="border-color: rgba(220, 38, 38, 0.3)" />
+        <div class="row">
+          <div class="col-12 text-center">
+            <p class="text-muted mb-0">
+              &copy; 2024 DriveEasy. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Particle effect
+      document.addEventListener("DOMContentLoaded", function () {
+        const particlesContainer = document.getElementById("particles");
+        const particleCount = 50;
+
+        for (let i = 0; i < particleCount; i++) {
+          const particle = document.createElement("div");
+          particle.className = "particle";
+
+          // Random properties
+          const size = Math.random() * 5 + 1;
+          const left = Math.random() * 100;
+          const animationDuration = Math.random() * 20 + 10;
+          const animationDelay = Math.random() * 20;
+
+          particle.style.width = `${size}px`;
+          particle.style.height = `${size}px`;
+          particle.style.left = `${left}%`;
+          particle.style.animationDuration = `${animationDuration}s`;
+          particle.style.animationDelay = `${animationDelay}s`;
+
+          particlesContainer.appendChild(particle);
+        }
+      });
+
+      // Form submission
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          alert("Thank you for your message! We will get back to you soon.");
+          this.reset();
+        });
+
+      // Add ripple effect to buttons
+      document.querySelectorAll(".btn").forEach((button) => {
+        button.addEventListener("click", function (e) {
+          const ripple = document.createElement("span");
+          const rect = button.getBoundingClientRect();
+          const size = Math.max(rect.width, rect.height);
+          const x = e.clientX - rect.left - size / 2;
+          const y = e.clientY - rect.top - size / 2;
+
+          ripple.style.width = ripple.style.height = `${size}px`;
+          ripple.style.left = `${x}px`;
+          ripple.style.top = `${y}px`;
+          ripple.className = "ripple";
+
+          this.appendChild(ripple);
+
+          setTimeout(() => {
+            ripple.remove();
+          }, 600);
+        });
+      });
+    </script>
+  </body>
+</html>

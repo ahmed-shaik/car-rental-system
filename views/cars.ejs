@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Browse Cars - DriveEasy</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="/css/style.css" rel="stylesheet" />
+    <style>
+      :root {
+        --primary: #dc2626;
+        --primary-dark: #b91c1c;
+        --primary-light: #f87171;
+        --dark: #2c1e1e;
+        --darker: #050505;
+        --light: #f8fafc;
+        --glass: rgba(255, 255, 255, 0.08);
+        --glass-border: rgba(255, 255, 255, 0.12);
+        --glass-dark: rgba(0, 0, 0, 0.3);
+        --text-primary: #ffffff;
+        --text-secondary: #e5e5e5;
+        --text-muted: #a3a3a3;
+      }
+
+      body {
+        background: linear-gradient(
+          135deg,
+          var(--darker) 0%,
+          var(--dark) 50%,
+          #1a0f0f 100%
+        );
+        min-height: 100vh;
+        color: var(--text-primary);
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Enhanced Glassmorphism */
+      .glass {
+        background: var(--glass);
+        backdrop-filter: blur(20px) saturate(180%);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      }
+
+      .glass-card {
+        background: var(--glass);
+        backdrop-filter: blur(20px) saturate(180%);
+        border: 1px solid var(--glass-border);
+        border-radius: 16px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      /* Navigation */
+      .navbar {
+        background: rgba(15, 15, 15, 0.8) !important;
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(220, 38, 38, 0.2);
+      }
+
+      .nav-brand {
+        font-size: 1.8rem;
+        font-weight: 800;
+        background: linear-gradient(
+          45deg,
+          var(--primary),
+          var(--primary-light)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 0 20px rgba(220, 38, 38, 0.3);
+      }
+
+      .nav-link {
+        color: var(--text-secondary) !important;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .nav-link:hover {
+        color: var(--primary-light) !important;
+        transform: translateY(-1px);
+      }
+
+      .nav-link.active {
+        color: var(--primary) !important;
+      }
+
+      .nav-link.active::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: var(--primary);
+        box-shadow: 0 0 10px var(--primary);
+      }
+
+      /* Page Header */
+      .page-header {
+        background: linear-gradient(
+          135deg,
+          rgba(5, 5, 5, 0.9) 0%,
+          rgba(15, 15, 15, 0.8) 100%
+        );
+        position: relative;
+        overflow: hidden;
+      }
+
+      .page-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(
+            circle at 20% 80%,
+            rgba(220, 38, 38, 0.1) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(220, 38, 38, 0.05) 0%,
+            transparent 50%
+          );
+        z-index: -1;
+      }
+
+      /* Glow Effects */
+      .glow-on-hover {
+        transition: all 0.3s ease;
+      }
+
+      .glow-on-hover:hover {
+        box-shadow: 0 0 20px rgba(220, 38, 38, 0.4);
+        transform: translateY(-2px);
+      }
+
+      .text-glow {
+        text-shadow: 0 0 10px rgba(220, 38, 38, 0.3);
+      }
+
+      /* Filter Section */
+      .filter-section {
+        margin-bottom: 1.5rem;
+      }
+
+      .filter-section h6 {
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+      }
+
+      /* Form Controls */
+      .form-control,
+      .form-select {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: var(--text-primary);
+        border-radius: 10px;
+        transition: all 0.3s ease;
+      }
+
+      .form-control:focus,
+      .form-select:focus {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: var(--primary);
+        color: var(--text-primary);
+        box-shadow: 0 0 0 0.2rem rgba(220, 38, 38, 0.25);
+      }
+
+      .form-control::placeholder {
+        color: var(--text-muted);
+      }
+
+      /* Price Slider */
+      .price-slider {
+        width: 100%;
+        margin: 10px 0;
+        background: transparent;
+      }
+
+      .price-slider::-webkit-slider-thumb {
+        appearance: none;
+        height: 20px;
+        width: 20px;
+        border-radius: 50%;
+        background: var(--primary);
+        cursor: pointer;
+        box-shadow: 0 0 10px rgba(220, 38, 38, 0.5);
+      }
+
+      .price-slider::-moz-range-thumb {
+        height: 20px;
+        width: 20px;
+        border-radius: 50%;
+        background: var(--primary);
+        cursor: pointer;
+        box-shadow: 0 0 10px rgba(220, 38, 38, 0.5);
+        border: none;
+      }
+
+      .price-slider::-webkit-slider-track {
+        width: 100%;
+        height: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+      }
+
+      .price-slider::-moz-range-track {
+        width: 100%;
+        height: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        border: none;
+      }
+
+      .price-values {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 5px;
+      }
+
+      /* Buttons */
+      .btn-primary {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        border: none;
+        border-radius: 12px;
+        padding: 12px 25px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-primary::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .btn-primary:hover::before {
+        left: 100%;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(220, 38, 38, 0.4);
+      }
+
+      .btn-outline-light {
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        padding: 12px 25px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .btn-outline-light:hover {
+        border-color: var(--primary);
+        background: rgba(220, 38, 38, 0.1);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(220, 38, 38, 0.2);
+      }
+
+      /* Car Cards */
+      .car-card {
+        transition: all 0.4s ease;
+        border: none;
+        overflow: hidden;
+      }
+
+      .car-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(220, 38, 38, 0.3);
+      }
+
+      .car-image {
+        height: 200px;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+      }
+
+      .car-card:hover .car-image {
+        transform: scale(1.1);
+      }
+
+      /* Badges */
+      .badge {
+        font-weight: 600;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+      }
+
+      .bg-primary {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        ) !important;
+      }
+
+      .bg-dark {
+        background: rgba(0, 0, 0, 0.6) !important;
+        backdrop-filter: blur(10px);
+      }
+
+      /* Text Colors */
+      .text-white {
+        color: var(--text-primary) !important;
+      }
+
+      .text-light {
+        color: var(--text-secondary) !important;
+      }
+
+      .text-muted {
+        color: var(--text-muted) !important;
+      }
+
+      /* Results Counter */
+      .results-count {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-dark)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 700;
+      }
+
+      /* No Results Message */
+      .no-cars-message {
+        display: none;
+        text-align: center;
+        padding: 3rem;
+      }
+
+      /* Footer */
+      footer {
+        background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+        border-top: 1px solid rgba(220, 38, 38, 0.2);
+      }
+
+      footer h5,
+      footer h6 {
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+
+      footer a {
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      footer a:hover {
+        color: var(--primary-light);
+        transform: translateX(5px);
+      }
+
+      /* Sticky Sidebar */
+      .sticky-filters {
+        position: sticky;
+        top: 100px;
+        z-index: 100;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .sticky-filters {
+          position: relative;
+          top: 0;
+        }
+
+        .car-card:hover {
+          transform: translateY(-5px);
+        }
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: var(--dark);
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: var(--primary);
+        border-radius: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--primary-dark);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand nav-brand" href="/">DriveEasy</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <div class="navbar-nav me-auto">
+            <a class="nav-link" href="/">Home</a>
+            <a class="nav-link active" href="/cars">Cars</a>
+            <a class="nav-link" href="/about">About Us</a>
+            <a class="nav-link" href="/contact">Contact</a>
+            <a class="nav-link" href="/services">Services</a>
+          </div>
+          <div class="navbar-nav ms-auto">
+            <% if (user) { %>
+            <a class="nav-link" href="/profile">Profile</a>
+            <a class="nav-link" href="/bookings">My Bookings</a>
+            <% if (user.role === 'admin') { %>
+            <a class="nav-link" href="/admin">Admin</a>
+            <% } %>
+            <a class="nav-link" href="/auth/logout">Logout</a>
+            <% } else { %>
+            <a class="nav-link" href="/login">Login</a>
+            <a class="nav-link" href="/register">Register</a>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header py-5 mt-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 text-center">
+            <h1 class="text-white mb-3 text-glow">Browse Our Premium Fleet</h1>
+            <p class="text-light lead">
+              Discover the perfect vehicle for your next adventure
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+      <div class="row">
+        <!-- Filters Sidebar -->
+        <div class="col-md-3">
+          <div class="glass-card p-4 mb-4 sticky-filters glow-on-hover">
+            <h5 class="mb-4 text-white text-glow">Filters & Search</h5>
+
+            <!-- Search -->
+            <div class="filter-section">
+              <h6><i class="fas fa-search me-2"></i>Search</h6>
+              <input
+                type="text"
+                id="search"
+                class="form-control"
+                placeholder="Find your dream car..."
+              />
+            </div>
+
+            <!-- Price Range -->
+            <div class="filter-section">
+              <h6><i class="fas fa-tag me-2"></i>Price Range</h6>
+              <div class="price-slider-container">
+                <input
+                  type="range"
+                  class="form-range price-slider"
+                  id="priceRange"
+                  min="0"
+                  max="500"
+                  value="500"
+                />
+                <div class="price-values">
+                  <span class="text-light small">$0</span>
+                  <span class="text-light small" id="priceValue">$500</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Car Type -->
+            <div class="filter-section">
+              <h6><i class="fas fa-car me-2"></i>Car Type</h6>
+              <select id="typeFilter" class="form-select">
+                <option value="">All Types</option>
+                <option value="Sedan">Sedan</option>
+                <option value="SUV">SUV</option>
+                <option value="Luxury">Luxury</option>
+                <option value="Electric">Electric</option>
+                <option value="Sports">Sports</option>
+                <option value="Minivan">Minivan</option>
+                <option value="Luxury SUV">Luxury SUV</option>
+                <option value="Full-size SUV">Full-size SUV</option>
+                <option value="Ultra Luxury SUV">Ultra Luxury SUV</option>
+                <option value="Super SUV">Super SUV</option>
+              </select>
+            </div>
+
+            <!-- Transmission -->
+            <div class="filter-section">
+              <h6><i class="fas fa-cog me-2"></i>Transmission</h6>
+              <select id="transmissionFilter" class="form-select">
+                <option value="">All</option>
+                <option value="Automatic">Automatic</option>
+                <option value="Manual">Manual</option>
+              </select>
+            </div>
+
+            <!-- Fuel Type -->
+            <div class="filter-section">
+              <h6><i class="fas fa-gas-pump me-2"></i>Fuel Type</h6>
+              <select id="fuelFilter" class="form-select">
+                <option value="">All</option>
+                <option value="Petrol">Petrol</option>
+                <option value="Diesel">Diesel</option>
+                <option value="Electric">Electric</option>
+                <option value="Hybrid">Hybrid</option>
+              </select>
+            </div>
+
+            <!-- Seating Capacity -->
+            <div class="filter-section">
+              <h6><i class="fas fa-users me-2"></i>Seating Capacity</h6>
+              <select id="seatingFilter" class="form-select">
+                <option value="">Any</option>
+                <option value="4">4 seats</option>
+                <option value="5">5 seats</option>
+                <option value="7">7 seats</option>
+                <option value="8">8 seats</option>
+              </select>
+            </div>
+
+            <!-- Reset Filters -->
+            <div class="filter-section">
+              <button
+                class="btn btn-outline-light w-100 glow-on-hover"
+                onclick="resetFilters()"
+              >
+                <i class="fas fa-refresh me-2"></i>Reset All Filters
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cars Grid -->
+        <div class="col-md-9">
+          <!-- Results Header -->
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+              <span class="text-light" id="resultsCount"
+                >Loading our premium collection...</span
+              >
+            </div>
+            <div>
+              <select id="sortFilter" class="form-select form-select-sm">
+                <option value="default">Sort by: Featured</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Cars Grid -->
+          <div class="row" id="carsGrid">
+            <% if (cars && cars.length > 0) { %> <% cars.forEach(car => { %>
+            <div
+              class="col-lg-4 col-md-6 mb-4 car-card"
+              data-type="<%= car.type %>"
+              data-price="<%= car.pricePerDay %>"
+              data-transmission="<%= car.transmission %>"
+              data-fuel="<%= car.fuelType %>"
+              data-seating="<%= car.seatingCapacity %>"
+              data-name="<%= car.make.toLowerCase() %> <%= car.model.toLowerCase() %>"
+            >
+              <div class="card glass-card h-100 glow-on-hover">
+                <div class="position-relative overflow-hidden">
+                  <img
+                    src="<%= car.imageLinks[0] %>"
+                    class="card-img-top car-image"
+                    alt="<%= car.make %> <%= car.model %>"
+                    style="height: 200px; object-fit: cover"
+                  />
+                  <% if (!car.available) { %>
+                  <div class="position-absolute top-0 end-0 m-2">
+                    <span class="badge bg-danger">Booked</span>
+                  </div>
+                  <% } %>
+                  <div class="position-absolute top-0 start-0 m-2">
+                    <span class="badge bg-primary"
+                      >$<%= car.pricePerDay %>/day</span
+                    >
+                  </div>
+                </div>
+                <div class="card-body">
+                  <h5 class="card-title text-white">
+                    <%= car.make %> <%= car.model %>
+                  </h5>
+                  <p class="card-text text-muted small">
+                    <i class="fas fa-car me-1"></i><%= car.type %> •
+                    <i class="fas fa-cog me-1"></i><%= car.transmission %> •
+                    <i class="fas fa-gas-pump me-1"></i><%= car.fuelType %><br />
+                    <i class="fas fa-users me-1"></i><%= car.seatingCapacity %>
+                    seats • <i class="fas fa-calendar me-1"></i><%= car.year %>
+                  </p>
+                  <div class="mb-2">
+                    <% car.features.slice(0, 3).forEach(feature => { %>
+                    <span class="badge bg-dark text-light me-1 mb-1 small"
+                      ><%= feature %></span
+                    >
+                    <% }); %> <% if (car.features.length > 3) { %>
+                    <span class="badge bg-secondary small"
+                      >+<%= car.features.length - 3 %> more</span
+                    >
+                    <% } %>
+                  </div>
+                  <p class="text-muted small mb-0">
+                    <i class="fas fa-map-marker-alt me-1"></i><%= car.location
+                    %>
+                  </p>
+                </div>
+                <div class="card-footer bg-transparent border-top-0">
+                  <% if (car.available) { %>
+                  <a href="/cars/<%= car._id %>" class="btn btn-primary w-100">
+                    <i class="fas fa-calendar-alt me-2"></i>Book Now
+                  </a>
+                  <% } else { %>
+                  <button class="btn btn-secondary w-100" disabled>
+                    <i class="fas fa-times me-2"></i>Not Available
+                  </button>
+                  <% } %>
+                </div>
+              </div>
+            </div>
+            <% }); %> <% } else { %>
+            <div class="col-12">
+              <div class="glass-card p-5 text-center glow-on-hover">
+                <i class="fas fa-car fa-4x text-muted mb-3"></i>
+                <h4 class="text-white">No cars available</h4>
+                <p class="text-muted">
+                  We're updating our fleet. Please check back soon!
+                </p>
+              </div>
+            </div>
+            <% } %>
+          </div>
+
+          <!-- No Results Message -->
+          <div id="noCarsMessage" class="no-cars-message glass-card">
+            <i class="fas fa-search fa-4x text-muted mb-3"></i>
+            <h4 class="text-white">No matching vehicles found</h4>
+            <p class="text-muted">
+              Try adjusting your filters or search terms.
+            </p>
+            <button
+              class="btn btn-primary mt-2 glow-on-hover"
+              onclick="resetFilters()"
+            >
+              <i class="fas fa-refresh me-2"></i>Show All Cars
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-5 mt-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <h5 class="mb-3">DriveEasy</h5>
+            <p class="text-muted">
+              Your trusted partner for premium car rental services. Experience
+              the journey with comfort and style.
+            </p>
+            <div class="d-flex gap-3">
+              <a href="#" class="text-muted"
+                ><i class="fab fa-facebook fa-lg"></i
+              ></a>
+              <a href="#" class="text-muted"
+                ><i class="fab fa-twitter fa-lg"></i
+              ></a>
+              <a href="#" class="text-muted"
+                ><i class="fab fa-instagram fa-lg"></i
+              ></a>
+              <a href="#" class="text-muted"
+                ><i class="fab fa-linkedin fa-lg"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-lg-2">
+            <h6 class="mb-3">Quick Links</h6>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a href="/" class="text-muted text-decoration-none">Home</a>
+              </li>
+              <li class="mb-2">
+                <a href="/cars" class="text-muted text-decoration-none">Cars</a>
+              </li>
+              <li class="mb-2">
+                <a href="/about" class="text-muted text-decoration-none"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a href="/contact" class="text-muted text-decoration-none"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-3">
+            <h6 class="mb-3">Services</h6>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a href="/services" class="text-muted text-decoration-none"
+                  >Car Rental</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="/services" class="text-muted text-decoration-none"
+                  >Airport Transfer</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="/services" class="text-muted text-decoration-none"
+                  >Corporate Rental</a
+                >
+              </li>
+              <li>
+                <a href="/services" class="text-muted text-decoration-none"
+                  >Long Term Rental</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-3">
+            <h6 class="mb-3">Contact Info</h6>
+            <ul class="list-unstyled text-muted">
+              <li class="mb-2">
+                <i class="fas fa-map-marker-alt me-2"></i>123 Drive Street, City
+              </li>
+              <li class="mb-2">
+                <i class="fas fa-phone me-2"></i>+1 (555) 123-4567
+              </li>
+              <li class="mb-2">
+                <i class="fas fa-envelope me-2"></i>info@driveeasy.com
+              </li>
+              <li><i class="fas fa-clock me-2"></i>24/7 Available</li>
+            </ul>
+          </div>
+        </div>
+        <hr class="my-4" style="border-color: rgba(220, 38, 38, 0.2)" />
+        <div class="row">
+          <div class="col-12 text-center">
+            <p class="text-muted mb-0">
+              &copy; 2024 DriveEasy. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Initialize when page loads
+      document.addEventListener("DOMContentLoaded", function () {
+        updateResultsCount();
+
+        // Set up event listeners for all filters
+        document.getElementById("search").addEventListener("input", filterCars);
+        document
+          .getElementById("priceRange")
+          .addEventListener("input", function () {
+            document.getElementById("priceValue").textContent =
+              "$" + this.value;
+            filterCars();
+          });
+        document
+          .getElementById("typeFilter")
+          .addEventListener("change", filterCars);
+        document
+          .getElementById("transmissionFilter")
+          .addEventListener("change", filterCars);
+        document
+          .getElementById("fuelFilter")
+          .addEventListener("change", filterCars);
+        document
+          .getElementById("seatingFilter")
+          .addEventListener("change", filterCars);
+        document
+          .getElementById("sortFilter")
+          .addEventListener("change", sortCars);
+
+        // Add ripple effect to buttons
+        document.querySelectorAll(".btn").forEach((button) => {
+          button.addEventListener("click", function (e) {
+            const ripple = document.createElement("span");
+            const rect = button.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+
+            ripple.style.width = ripple.style.height = `${size}px`;
+            ripple.style.left = `${x}px`;
+            ripple.style.top = `${y}px`;
+            ripple.className = "ripple";
+            ripple.style.background =
+              "radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%)";
+
+            this.appendChild(ripple);
+
+            setTimeout(() => {
+              ripple.remove();
+            }, 600);
+          });
+        });
+      });
+
+      function filterCars() {
+        const search = document.getElementById("search").value.toLowerCase();
+        const maxPrice = parseInt(document.getElementById("priceRange").value);
+        const typeFilter = document.getElementById("typeFilter").value;
+        const transmissionFilter =
+          document.getElementById("transmissionFilter").value;
+        const fuelFilter = document.getElementById("fuelFilter").value;
+        const seatingFilter = document.getElementById("seatingFilter").value;
+
+        const cars = document.querySelectorAll(".car-card");
+        let visibleCount = 0;
+
+        cars.forEach((car) => {
+          const carType = car.getAttribute("data-type");
+          const carPrice = parseInt(car.getAttribute("data-price"));
+          const carTransmission = car.getAttribute("data-transmission");
+          const carFuel = car.getAttribute("data-fuel");
+          const carSeating = car.getAttribute("data-seating");
+          const carName = car.getAttribute("data-name");
+
+          const matchesSearch = carName.includes(search);
+          const matchesPrice = carPrice <= maxPrice;
+          const matchesType = !typeFilter || carType === typeFilter;
+          const matchesTransmission =
+            !transmissionFilter || carTransmission === transmissionFilter;
+          const matchesFuel = !fuelFilter || carFuel === fuelFilter;
+          const matchesSeating = !seatingFilter || carSeating === seatingFilter;
+
+          if (
+            matchesSearch &&
+            matchesPrice &&
+            matchesType &&
+            matchesTransmission &&
+            matchesFuel &&
+            matchesSeating
+          ) {
+            car.style.display = "block";
+            visibleCount++;
+          } else {
+            car.style.display = "none";
+          }
+        });
+
+        // Show/hide no results message
+        const noCarsMessage = document.getElementById("noCarsMessage");
+        const carsGrid = document.getElementById("carsGrid");
+
+        if (visibleCount === 0) {
+          noCarsMessage.style.display = "block";
+          carsGrid.style.display = "none";
+        } else {
+          noCarsMessage.style.display = "none";
+          carsGrid.style.display = "flex";
+        }
+
+        updateResultsCount(visibleCount);
+      }
+
+      function sortCars() {
+        const sortValue = document.getElementById("sortFilter").value;
+        const carsGrid = document.getElementById("carsGrid");
+        const cars = Array.from(document.querySelectorAll(".car-card"));
+
+        cars.sort((a, b) => {
+          const aPrice = parseInt(a.getAttribute("data-price"));
+          const bPrice = parseInt(b.getAttribute("data-price"));
+          const aName = a.getAttribute("data-name");
+          const bName = b.getAttribute("data-name");
+
+          switch (sortValue) {
+            case "price-low":
+              return aPrice - bPrice;
+            case "price-high":
+              return bPrice - aPrice;
+            case "name":
+              return aName.localeCompare(bName);
+            default:
+              return 0;
+          }
+        });
+
+        // Reappend sorted cars
+        cars.forEach((car) => {
+          carsGrid.appendChild(car);
+        });
+      }
+
+      function resetFilters() {
+        document.getElementById("search").value = "";
+        document.getElementById("priceRange").value = 500;
+        document.getElementById("priceValue").textContent = "$500";
+        document.getElementById("typeFilter").value = "";
+        document.getElementById("transmissionFilter").value = "";
+        document.getElementById("fuelFilter").value = "";
+        document.getElementById("seatingFilter").value = "";
+        document.getElementById("sortFilter").value = "default";
+
+        filterCars();
+      }
+
+      function updateResultsCount(visibleCount = null) {
+        const resultsCount = document.getElementById("resultsCount");
+        if (visibleCount === null) {
+          const totalCars = document.querySelectorAll(".car-card").length;
+          resultsCount.innerHTML = `Showing <span class="results-count">${totalCars}</span> premium vehicles`;
+        } else {
+          const totalCars = document.querySelectorAll(".car-card").length;
+          resultsCount.innerHTML = `Showing <span class="results-count">${visibleCount}</span> of ${totalCars} vehicles`;
+        }
+      }
+    </script>
+  </body>
+</html>

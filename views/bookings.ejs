@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Bookings - DriveEasy</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="/css/style.css" rel="stylesheet" />
+    <style>
+      :root {
+        --primary: #dc2626;
+        --primary-dark: #b91c1c;
+        --primary-light: #f87171;
+        --dark: #0f0f0f;
+        --darker: #050505;
+        --light: #f8fafc;
+        --glass: rgba(255, 255, 255, 0.08);
+        --glass-border: rgba(255, 255, 255, 0.12);
+        --text-primary: #ffffff;
+        --text-secondary: #e5e5e5;
+        --text-muted: #a3a3a3;
+      }
+
+      body {
+        background: linear-gradient(
+          135deg,
+          var(--darker) 0%,
+          var(--dark) 50%,
+          #1a0000 100%
+        );
+        min-height: 100vh;
+        color: var(--text-primary);
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+      }
+
+      /* Enhanced Glassmorphism */
+      .glass {
+        background: var(--glass);
+        backdrop-filter: blur(20px) saturate(180%);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      }
+
+      .glass-card {
+        background: var(--glass);
+        backdrop-filter: blur(20px) saturate(180%);
+        border: 1px solid var(--glass-border);
+        border-radius: 16px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      /* Navigation */
+      .navbar {
+        background: rgba(15, 15, 15, 0.9) !important;
+        backdrop-filter: blur(20px);
+        border-bottom: 2px solid var(--primary);
+        box-shadow: 0 4px 20px rgba(220, 38, 38, 0.2);
+      }
+
+      .nav-brand {
+        font-size: 1.8rem;
+        font-weight: 800;
+        background: linear-gradient(45deg, var(--primary), #ff4444);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 0 30px rgba(220, 38, 38, 0.3);
+      }
+
+      .nav-link {
+        color: var(--text-secondary) !important;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        position: relative;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+      }
+
+      .nav-link:hover {
+        color: var(--primary-light) !important;
+        background: rgba(220, 38, 38, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .nav-link.active {
+        color: var(--primary) !important;
+        background: rgba(220, 38, 38, 0.2);
+      }
+
+      .nav-link.active::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 15%;
+        width: 70%;
+        height: 3px;
+        background: var(--primary);
+        box-shadow: 0 0 15px var(--primary);
+        border-radius: 3px;
+      }
+
+      /* Page Header */
+      .page-header {
+        background: linear-gradient(
+          135deg,
+          rgba(5, 5, 5, 0.9) 0%,
+          rgba(26, 0, 0, 0.8) 100%
+        );
+        position: relative;
+        overflow: hidden;
+        border-bottom: 3px solid var(--primary);
+      }
+
+      .page-header::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(
+            circle at 30% 70%,
+            rgba(220, 38, 38, 0.3) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 70% 30%,
+            rgba(220, 38, 38, 0.2) 0%,
+            transparent 50%
+          ),
+          linear-gradient(45deg, transparent 30%, rgba(220, 38, 38, 0.1) 100%);
+        z-index: -1;
+      }
+
+      /* Glow on Hover */
+      .glow-on-hover {
+        transition: all 0.3s ease;
+      }
+
+      .glow-on-hover:hover {
+        box-shadow: 0 0 20px rgba(220, 38, 38, 0.4);
+        transform: translateY(-3px);
+      }
+
+      /* Badge Styles */
+      .badge {
+        font-weight: 600;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+      }
+
+      .bg-success {
+        background: linear-gradient(135deg, #059669, #047857) !important;
+      }
+
+      .bg-secondary {
+        background: linear-gradient(135deg, #6b7280, #4b5563) !important;
+      }
+
+      /* Buttons */
+      .btn-outline-primary {
+        border: 2px solid var(--primary);
+        color: var(--primary-light);
+        border-radius: 10px;
+        padding: 8px 20px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        background: rgba(220, 38, 38, 0.1);
+      }
+
+      .btn-outline-primary:hover {
+        border-color: #ff4444;
+        background: rgba(220, 38, 38, 0.3);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(220, 38, 38, 0.4);
+        color: white;
+      }
+
+      .btn-outline-danger {
+        border: 2px solid #ef4444;
+        color: #fca5a5;
+        border-radius: 10px;
+        padding: 8px 20px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        background: rgba(239, 68, 68, 0.1);
+      }
+
+      .btn-outline-danger:hover {
+        border-color: #dc2626;
+        background: rgba(239, 68, 68, 0.3);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4);
+        color: white;
+      }
+
+      /* Footer */
+      footer {
+        background: linear-gradient(135deg, var(--darker) 0%, #1a0000 100%);
+        border-top: 2px solid var(--primary);
+      }
+
+      footer h5,
+      footer h6 {
+        color: var(--text-primary);
+        font-weight: 600;
+      }
+
+      footer a {
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      footer a:hover {
+        color: var(--primary-light);
+        transform: translateX(5px);
+        text-shadow: 0 0 10px var(--primary);
+      }
+
+      /* Text Colors */
+      .text-white {
+        color: var(--text-primary) !important;
+      }
+
+      .text-light {
+        color: var(--text-secondary) !important;
+      }
+
+      .text-muted {
+        color: var(--text-muted) !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand nav-brand" href="/">DriveEasy</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <div class="navbar-nav me-auto">
+            <a class="nav-link" href="/">Home</a>
+            <a class="nav-link" href="/cars">Cars</a>
+            <a class="nav-link" href="/about">About Us</a>
+            <a class="nav-link" href="/contact">Contact</a>
+            <a class="nav-link" href="/services">Services</a>
+          </div>
+          <div class="navbar-nav ms-auto">
+            <% if (user) { %>
+            <a class="nav-link" href="/profile">Profile</a>
+            <a class="nav-link active" href="/bookings">My Bookings</a>
+            <% if (user.role === 'admin') { %>
+            <a class="nav-link" href="/admin">Admin</a>
+            <% } %>
+            <a class="nav-link" href="/auth/logout">Logout</a>
+            <% } else { %>
+            <a class="nav-link" href="/login">Login</a>
+            <a class="nav-link" href="/register">Register</a>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header py-5 mt-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 text-center">
+            <h1 class="text-white mb-3">My Bookings</h1>
+            <p class="text-light lead">Manage your rental reservations</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+      <h1 class="mb-4 text-white">My Bookings</h1>
+
+      <% if (bookings && bookings.length > 0) { %>
+      <div class="row">
+        <% bookings.forEach(booking => { %>
+        <div class="col-lg-6 mb-4">
+          <div class="glass-card p-4 h-100 glow-on-hover">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h5 class="text-white">
+                <%= booking.car.make %> <%= booking.car.model %>
+              </h5>
+              <span
+                class="badge bg-<%= booking.status === 'confirmed' ? 'success' : 'secondary' %>"
+              >
+                <%= booking.status %>
+              </span>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-6">
+                <small class="text-muted">Start Date</small>
+                <p class="mb-0 text-light">
+                  <strong
+                    ><%= new Date(booking.startDate).toLocaleDateString()
+                    %></strong
+                  >
+                </p>
+              </div>
+              <div class="col-6">
+                <small class="text-muted">End Date</small>
+                <p class="mb-0 text-light">
+                  <strong
+                    ><%= new Date(booking.endDate).toLocaleDateString()
+                    %></strong
+                  >
+                </p>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-6">
+                <small class="text-muted">Total Price</small>
+                <p class="mb-0 text-light">
+                  <strong>$<%= booking.totalPrice %></strong>
+                </p>
+              </div>
+              <div class="col-6">
+                <small class="text-muted">Booking Date</small>
+                <p class="mb-0 text-light">
+                  <strong
+                    ><%= new Date(booking.createdAt).toLocaleDateString()
+                    %></strong
+                  >
+                </p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-2">
+              <a
+                href="/cars/<%= booking.car._id %>"
+                class="btn btn-outline-primary btn-sm"
+              >
+                <i class="fas fa-eye me-1"></i>View Car
+              </a>
+              <% if (booking.status === 'confirmed') { %>
+              <form
+                action="/bookings/<%= booking._id %>/cancel"
+                method="POST"
+                class="d-inline"
+              >
+                <button
+                  type="submit"
+                  class="btn btn-outline-danger btn-sm"
+                  onclick="return confirm('Are you sure you want to cancel this booking?')"
+                >
+                  <i class="fas fa-times me-1"></i>Cancel Booking
+                </button>
+              </form>
+              <% } %>
+            </div>
+          </div>
+        </div>
+        <% }); %>
+      </div>
+      <% } else { %>
+      <div class="glass-card p-5 text-center glow-on-hover">
+        <i class="fas fa-calendar-times fa-4x text-muted mb-3"></i>
+        <h4 class="text-white">No bookings yet</h4>
+        <p class="text-muted mb-4">
+          You haven't made any bookings yet. Start exploring our car collection!
+        </p>
+        <a href="/cars" class="btn btn-primary">
+          <i class="fas fa-car me-2"></i>Browse Cars
+        </a>
+      </div>
+      <% } %>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-5 mt-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <h5 class="mb-3">DriveEasy</h5>
+            <p class="text-muted">
+              Your trusted partner for premium car rental services. Experience
+              the journey with comfort and style.
+            </p>
+            <div class="d-flex gap-3">
+              <a href="#" class="text-muted"
+                ><i class="fab fa-facebook fa-lg"></i
+              ></a>
+              <a href="#" class="text-muted"
+                ><i class="fab fa-twitter fa-lg"></i
+              ></a>
+              <a href="#" class="text-muted"
+                ><i class="fab fa-instagram fa-lg"></i
+              ></a>
+              <a href="#" class="text-muted"
+                ><i class="fab fa-linkedin fa-lg"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-lg-2">
+            <h6 class="mb-3">Quick Links</h6>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a href="/" class="text-muted text-decoration-none">Home</a>
+              </li>
+              <li class="mb-2">
+                <a href="/cars" class="text-muted text-decoration-none">Cars</a>
+              </li>
+              <li class="mb-2">
+                <a href="/about" class="text-muted text-decoration-none"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a href="/contact" class="text-muted text-decoration-none"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-3">
+            <h6 class="mb-3">Services</h6>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a href="/services" class="text-muted text-decoration-none"
+                  >Car Rental</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="/services" class="text-muted text-decoration-none"
+                  >Airport Transfer</a
+                >
+              </li>
+              <li class="mb-2">
+                <a href="/services" class="text-muted text-decoration-none"
+                  >Corporate Rental</a
+                >
+              </li>
+              <li>
+                <a href="/services" class="text-muted text-decoration-none"
+                  >Long Term Rental</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-3">
+            <h6 class="mb-3">Contact Info</h6>
+            <ul class="list-unstyled text-muted">
+              <li class="mb-2">
+                <i class="fas fa-map-marker-alt me-2"></i>123 Drive Street, City
+              </li>
+              <li class="mb-2">
+                <i class="fas fa-phone me-2"></i>+1 (555) 123-4567
+              </li>
+              <li class="mb-2">
+                <i class="fas fa-envelope me-2"></i>info@driveeasy.com
+              </li>
+              <li><i class="fas fa-clock me-2"></i>24/7 Available</li>
+            </ul>
+          </div>
+        </div>
+        <hr class="my-4" style="border-color: rgba(220, 38, 38, 0.3)" />
+        <div class="row">
+          <div class="col-12 text-center">
+            <p class="text-muted mb-0">
+              &copy; 2024 DriveEasy. All rights reserved.
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
